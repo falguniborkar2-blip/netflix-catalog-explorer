@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix Catalog Explorer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5.0.8/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/600.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <h1>Netflix <span>Catalog</span> Explorer</h1>
+    <p class="sub">How the global Netflix catalog was built, 2008 – Sept 2021: movies vs TV shows, countries, genres and time.
+      <span class="authors">Varsha Thakur · Falguni Borkar · PV251</span></p>
+  </div>
+  <div class="kpis" id="kpis" aria-live="polite">
+    <div class="kpi"><b id="k-titles">–</b><span>titles</span></div>
+    <div class="kpi"><b id="k-movies">–</b><span>are movies</span></div>
+    <div class="kpi"><b id="k-countries">–</b><span>countries</span></div>
+    <div class="kpi"><b id="k-wait">–</b><span>median wait to Netflix</span></div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Filters">
+  <div class="seg" id="f-type" role="group" aria-label="Type">
+    <button data-v="all" class="on">All</button>
+    <button data-v="0"><i class="sw movie"></i>Movies</button>
+    <button data-v="1"><i class="sw tv"></i>TV shows</button>
+  </div>
+  <label class="sel"><span>Country</span><select id="f-country"></select></label>
+  <label class="sel"><span>Genre</span><select id="f-genre"></select></label>
+  <label class="sel"><span>Rating</span><select id="f-rating"></select></label>
+  <div class="range" id="f-dur">
+    <span>Movie length <b id="dur-label"></b></span>
+    <div class="dual"><input type="range" id="dur-a" min="0" max="240" step="5" value="0" aria-label="Minimum movie length"><input type="range" id="dur-b" min="0" max="240" step="5" value="240" aria-label="Maximum movie length"></div>
+  </div>
+  <div class="range timeline">
+    <span>Added <b id="year-label"></b></span>
+    <div class="dual"><input type="range" id="yr-a" min="2014" max="2021" step="1" value="2014" aria-label="From year"><input type="range" id="yr-b" min="2014" max="2021" step="1" value="2021" aria-label="To year"></div>
+  </div>
+  <button class="play" id="play" aria-label="Play timeline" title="Play: grow the catalog year by year">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path id="play-icon" d="M8 5v14l11-7z" fill="currentColor"/></svg>
+  </button>
+  <div class="search">
+    <input id="search" list="titles" placeholder="Find a title…" aria-label="Find a title" autocomplete="off">
+    <datalist id="titles"></datalist>
+  </div>
+  <button class="reset" id="reset">Reset</button>
+</nav>
+<div class="chips" id="chips"></div>
+
+<main class="grid">
+  <section class="panel" id="pA">
+    <header><i>A</i><h2>Movies vs TV shows added each year</h2><em>T1</em>
+      <div class="mini seg" id="a-mode"><button data-v="share" class="on">Share</button><button data-v="count">Count</button></div></header>
+    <p class="hint">Drag across the chart to filter the years.</p>
+    <div class="fig" id="vA"></div>
+  </section>
+
+  <section class="panel" id="pB">
+    <header><i>B</i><h2>Where the titles come from</h2><em>T2</em></header>
+    <p class="hint">Bubble = titles produced in the country (co-productions count for each). Hover for its genre mix, click to filter.</p>
+    <div class="bsplit">
+      <div class="fig map" id="vB"></div>
+      <div class="side">
+        <h3>Top countries</h3>
+        <div id="vBbars" class="bars"></div>
+        <h3 id="mix-title">Genre mix · all countries</h3>
+        <div id="vBmix" class="mix"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pC">
+    <header><i>C</i><h2>Genre lean: movies or TV shows?</h2><em>T3</em></header>
+    <p class="hint">Each bar compares the % of movies vs the % of TV shows tagged with the genre, so the 2.3× larger movie count adds no bias. Click a genre to filter.</p>
+    <div class="legend"><span><i class="sw movie"></i>% of movies</span><span><i class="sw tv"></i>% of TV shows</span><span class="dash">50 / 50 line</span></div>
+    <div id="vC" class="lean"></div>
+  </section>
+
+  <section class="panel" id="pD">
+    <header><i>D</i><h2>Movie length by genre</h2><em>T4</em></header>
+    <p class="hint">Violin width = how many movies have that length. Dot = median, bar = middle 50%.</p>
+    <div class="fig" id="vD"></div>
+  </section>
+
+  <section class="panel" id="pE">
+    <header><i>E</i><h2>Genre composition over time</h2><em>T6</em></header>
+    <p class="hint">Share of genre tags among titles added each year. Click a band to filter.</p>
+    <div class="legend" id="legE"></div>
+    <div class="fig" id="vE"></div>
+  </section>
+
+  <section class="panel" id="pF">
+    <header><i>F</i><h2>How long until a title reaches Netflix?</h2><em>T5</em></header>
+    <p class="hint">One dot per title: date added vs years since its original release. Lines = median wait per year. Click a dot for details.</p>
+    <div class="legend"><span><i class="sw movie"></i>Movie</span><span><i class="sw tv"></i>TV show</span><span><i class="ln movie"></i>median, movies</span><span><i class="ln tv"></i>median, TV</span></div>
+    <div class="fig" id="vF"></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-live="polite" hidden>
+  <button class="x" id="drawer-x" aria-label="Close">×</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<footer class="foot">
+  Data: <a href="https://www.kaggle.com/datasets/shivamb/netflix-shows">Kaggle · Netflix Movies and TV Shows</a> (8,807 titles, catalog until Sept 2021, so 2021 is a partial year).
+  Titles added 2008–2013 (30) are grouped into 2014 on the timeline. Built with D3.js.
+</footer>
+
+<script src="lib/d3.min.js"></script>
+<script src="data/data.js"></script>
+<script src="js/centroids.js"></script>
+<script src="js/world.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

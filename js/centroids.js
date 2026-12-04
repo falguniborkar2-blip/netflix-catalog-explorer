@@ -1,0 +1,27 @@
+// Approximate country centroids [longitude, latitude] for the bubble map.
+window.CENTROIDS = {
+"Afghanistan":[66,33.9],"Albania":[20.1,41.1],"Algeria":[2.6,28],"Angola":[17.5,-12.3],"Argentina":[-64,-35],
+"Armenia":[44.9,40.2],"Australia":[134,-25.5],"Austria":[14.5,47.5],"Azerbaijan":[47.6,40.3],"Bahamas":[-77.4,24.5],
+"Bangladesh":[90.3,23.7],"Belarus":[28,53.7],"Belgium":[4.6,50.6],"Bermuda":[-64.8,32.3],"Botswana":[24.7,-22.3],
+"Brazil":[-52,-10.5],"Bulgaria":[25.3,42.7],"Burkina Faso":[-1.6,12.3],"Cambodia":[104.9,12.6],"Cameroon":[12.7,5.7],
+"Canada":[-100,57],"Cayman Islands":[-81.2,19.3],"Chile":[-71,-33],"China":[103,35],"Colombia":[-73.5,4],
+"Croatia":[16,45.2],"Cuba":[-79,21.8],"Cyprus":[33.2,35],"Czech Republic":[15.4,49.8],"Denmark":[9.5,56.2],
+"Dominican Republic":[-70.5,18.8],"Ecuador":[-78.4,-1.5],"Egypt":[30,26.5],"Ethiopia":[39.6,8.6],"Finland":[26,63],
+"France":[2.4,46.6],"Georgia":[43.4,42.2],"Germany":[10.4,51.1],"Ghana":[-1.2,7.9],"Greece":[22,39.2],
+"Guatemala":[-90.3,15.6],"Hong Kong":[114.2,22.3],"Hungary":[19.4,47.2],"Iceland":[-18.6,64.9],"India":[79,22],
+"Indonesia":[117,-2.5],"Iran":[53.7,32.4],"Iraq":[43.7,33.2],"Ireland":[-8,53.3],"Israel":[34.9,31.4],
+"Italy":[12.6,42.8],"Jamaica":[-77.3,18.1],"Japan":[138.3,36.5],"Jordan":[36.5,31.2],"Kazakhstan":[67,48],
+"Kenya":[37.9,0.2],"Kuwait":[47.6,29.3],"Latvia":[24.6,56.9],"Lebanon":[35.9,33.9],"Liechtenstein":[9.55,47.15],
+"Lithuania":[23.9,55.2],"Luxembourg":[6.1,49.8],"Malawi":[34.3,-13.3],"Malaysia":[102,4.2],"Malta":[14.4,35.9],
+"Mauritius":[57.6,-20.3],"Mexico":[-102.5,23.6],"Mongolia":[103.8,46.9],"Montenegro":[19.3,42.7],"Morocco":[-6.9,31.8],
+"Mozambique":[35.5,-18.7],"Namibia":[18.5,-22.6],"Nepal":[84.1,28.4],"Netherlands":[5.3,52.1],"New Zealand":[172.5,-41.5],
+"Nicaragua":[-85.2,12.9],"Nigeria":[8.7,9.1],"Norway":[9,61.5],"Pakistan":[69.3,30.4],"Palestine":[35.2,31.9],
+"Panama":[-80.8,8.5],"Paraguay":[-58.4,-23.4],"Peru":[-75,-9.2],"Philippines":[122,12.5],"Poland":[19.1,52],
+"Portugal":[-8.2,39.6],"Puerto Rico":[-66.5,18.2],"Qatar":[51.2,25.3],"Romania":[25,45.9],"Russia":[96,61.5],
+"Samoa":[-172.1,-13.8],"Saudi Arabia":[45,24],"Senegal":[-14.5,14.5],"Serbia":[20.9,44],"Singapore":[103.8,1.35],
+"Slovakia":[19.7,48.7],"Slovenia":[14.8,46.1],"Somalia":[46.2,5.2],"South Africa":[24.7,-29],"South Korea":[127.8,36.4],
+"Spain":[-3.7,40.3],"Sri Lanka":[80.7,7.9],"Sudan":[30.2,15.5],"Sweden":[15,62],"Switzerland":[8.2,46.8],
+"Syria":[38.5,35],"Taiwan":[121,23.7],"Thailand":[101,15.1],"Turkey":[35.2,39],"Uganda":[32.3,1.4],
+"Ukraine":[31.2,49],"United Arab Emirates":[54,24],"United Kingdom":[-2.5,53.5],"United States":[-98.5,39.5],
+"Uruguay":[-55.8,-32.5],"Vatican City":[12.45,41.9],"Venezuela":[-66.6,7.1],"Vietnam":[106.3,16],"Zimbabwe":[29.2,-19]
+};
