@@ -106,7 +106,9 @@ We both watch a lot of Netflix and often wondered why the catalog feels so diffe
 
 ## Link to the project
 
-Deployed version: [Netflix Catalog Explorer](https://REPLACE-WITH-YOUR-DEPLOYED-LINK)
+Deployed version: [Netflix Catalog Explorer](https://falguniborkar2-blip.github.io/netflix-catalog-explorer/)
+
+Source code: [github.com/falguniborkar2-blip/netflix-catalog-explorer](https://github.com/falguniborkar2-blip/netflix-catalog-explorer)
 
 ## Screenshots
 
